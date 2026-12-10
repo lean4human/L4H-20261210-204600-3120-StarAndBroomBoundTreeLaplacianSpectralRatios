@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every tree $T$ with $n\\ge 8$ vertices, let",
+      "id": "tree-domain",
+      "lean_fragment": "∀ (n : ℕ) (hn : 8 ≤ n) (T : SimpleGraph (Fin n)) [DecidableRel T.Adj], T.IsTree →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All graphs are finite, simple and undirected. For a connected graph $G$ with $m\\ge 2$ vertices, its Laplacian is $L(G)=D(G)-A(G)$, where $D(G)$ is the diagonal degree matrix and $A(G)$ is the adjacency matrix. List the eigenvalues of $L(G)$ in nonincreasing order with multiplicity as $\\mu_1(G)\\ge\\cdots\\ge\\mu_m(G)$.",
+      "id": "laplacian-eigenvalues",
+      "lean_fragment": "  let lapEig {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (i : Fin n) : ℝ :=\n    Matrix.IsHermitian.eigenvalues₀ (G.isHermitian_lapMatrix ℝ)\n      (Fin.cast (Fintype.card_fin n).symm i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its Laplacian spectral ratio is $R_L(G)=\\mu_1(G)/\\mu_{m-1}(G)$, the largest eigenvalue divided by the second smallest eigenvalue.",
+      "id": "spectral-ratio",
+      "lean_fragment": "  let spectralRatio {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] : ℝ :=\n    if h : 2 ≤ n then lapEig G ⟨0, by omega⟩ / lapEig G ⟨n - 2, by omega⟩ else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $P_m$ for the path on $m$ vertices and $K_{1,t}$ for the star with $t$ leaves. To form the $n$-vertex broom $B_n^t$, take the disjoint path $P_{n-t-1}$ and star $K_{1,t}$ and join one endpoint of the path to the center of the star by an edge.",
+      "id": "broom-construction",
+      "lean_fragment": "  let broom (n t : ℕ) : SimpleGraph (Fin n) :=\n    SimpleGraph.fromRel fun i j : Fin n =>\n      (i.val = 0 ∧ 1 ≤ j.val ∧ j.val ≤ t + 1) ∨ (t + 1 ≤ i.val ∧ i.val + 1 = j.val)\n  let broomAdjDecidable (n t : ℕ) : DecidableRel (broom n t).Adj := by\n    change DecidableRel (SimpleGraph.fromRel (fun i j : Fin n =>\n      (i.val = 0 ∧ 1 ≤ j.val ∧ j.val ≤ t + 1) ∨ (t + 1 ≤ i.val ∧ i.val + 1 = j.val))).Adj\n    infer_instance",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nb(n)=\\begin{cases}\n(n-3)/2 & \\text{if }n\\text{ is odd},\\\\\n(n-4)/2 & \\text{if }n\\text{ is even}.\n\\end{cases}\n$$",
+      "id": "broom-parameter",
+      "lean_fragment": "let conjParam (n : ℕ) : ℕ := if n % 2 = 1 then (n - 3) / 2 else (n - 4) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "R_L(K_{1,n-1})\\le R_L(T)",
+      "id": "star-lower-bound",
+      "lean_fragment": "    let treeRatio := spectralRatio T\n    let starRatio := spectralRatio (SimpleGraph.starGraph center)\n    let broomRatio := @spectralRatio n upperBroom (broomAdjDecidable n (conjParam n))\n    starRatio ≤ treeRatio ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "R_L(T)\\le R_L(B_n^{b(n)})",
+      "id": "broom-upper-bound",
+      "lean_fragment": "treeRatio ≤ broomRatio ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equality in the left inequality holds if and only if $T$ is isomorphic to the star $K_{1,n-1}$.",
+      "id": "star-equality",
+      "lean_fragment": "(treeRatio = starRatio ↔ Nonempty (T ≃g SimpleGraph.starGraph center)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equality in the right inequality holds if and only if $T$ is isomorphic to the broom $B_n^{b(n)}$.",
+      "id": "broom-equality",
+      "lean_fragment": "(treeRatio = broomRatio ↔ Nonempty (T ≃g upperBroom))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5c235e751ac97f267a5b106fc306e6d9378bd0c8",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement encodes both weak inequalities and both equality characterizations for every tree on at least eight vertices. It gives the Laplacian ratio, the broom construction and the two parity cases explicitly.",
+      "credit": "Zhen Lin, Jiajia Wang and Min Cai posed Conjecture 5.4 in arXiv:2302.10491v1. They cite You and Liu for the earlier star lower bound. Trureturing later refuted the full conjecture by an order-nineteen counterexample to the upper bound.",
+      "motivation": "For fixed tree order, the conjecture proposes the extrema of the Laplacian spectral ratio and the graph shapes attaining them. The broom upper bound was proposed after the earlier path upper bound failed.",
+      "statement": "For every tree $T$ with $n\\ge 8$ vertices, let\n$$\nb(n)=\\begin{cases}\n(n-3)/2 & \\text{if }n\\text{ is odd},\\\\\n(n-4)/2 & \\text{if }n\\text{ is even}.\n\\end{cases}\n$$\nConjecture 5.4 asserts that\n$$\nR_L(K_{1,n-1})\\le R_L(T)\\le R_L(B_n^{b(n)}).\n$$\nEquality in the left inequality holds if and only if $T$ is isomorphic to the star $K_{1,n-1}$. Equality in the right inequality holds if and only if $T$ is isomorphic to the broom $B_n^{b(n)}$.",
+      "title": "Lin, Wang and Cai’s Conjecture 5.4 on Laplacian Spectral Ratios of Trees"
+    },
+    "zh": {
+      "contribution": "形式化命题对至少有八个顶点的任意树保留两条弱不等式及两个同构意义下的取等刻画，并逐一定义拉普拉斯谱比、扫帚树构造和奇偶参数。",
+      "credit": "Zhen Lin、Jiajia Wang 和 Min Cai 在 arXiv:2302.10491v1 提出猜想 5.4，并将早期星图下界归于 You 和 Liu。Trureturing 后来用十九阶树反例推翻上界，从而否证整个猜想。",
+      "motivation": "该猜想提出固定顶点数的树中拉普拉斯谱比的两个极值，并刻画达到极值的树形。早期猜想以路径图为上界，原论文给出反例后改以按奇偶性选定的扫帚树作为候选上界。",
+      "statement": "对任意一棵有 $n\\ge 8$ 个顶点的树 $T$，设\n$$\nb(n)=\\begin{cases}\n(n-3)/2 & n\\text{ 为奇数},\\\\\n(n-4)/2 & n\\text{ 为偶数}.\n\\end{cases}\n$$\n猜想 5.4 断言\n$$\nR_L(K_{1,n-1})\\le R_L(T)\\le R_L(B_n^{b(n)}).\n$$\n左侧不等式取等当且仅当 $T$ 与星图 $K_{1,n-1}$ 同构。右侧不等式取等当且仅当 $T$ 与扫帚树 $B_n^{b(n)}$ 同构。",
+      "title": "Lin、Wang 与 Cai 关于树的拉普拉斯谱比的猜想 5.4"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-204600-3120-StarAndBroomBoundTreeLaplacianSpectralRatios",
+  "review_scope": {
+    "boundary_cases": "The first even and odd orders are eight and nine, with parameters two and three respectively. All admitted broom paths have endpoints, and all ratios in the target use the branch for graphs of order at least two.",
+    "correspondence": {
+      "conclusion": "The star ratio is at most the tree ratio, which in turn is at most the ratio of the broom selected by the parity of n. Two biconditionals identify the corresponding equality cases up to graph isomorphism.",
+      "correspondence": "Fin n labels all finite trees of order n. The eigenvalue positions 0 and n − 2 are the source positions 1 and n − 1. The two branches of conjParam and both graph-isomorphism biconditionals match page 16.",
+      "definitions": "Pages 1–2 specify the graph conventions, the degree-minus-adjacency Laplacian and the ratio of its largest and second smallest eigenvalues. Page 13 and Figure 2 specify the star and path joined by one edge.",
+      "hypotheses": "The target quantifies over every natural order n at least eight and every simple graph on Fin n, then assumes the graph is a tree. Adjacency decidability supplies matrix and graph operations on this finite domain.",
+      "reviewer": "site-review-ijMd-M3NY9-2Qdm5WlJMnafHcCFxw5ubSI9tg1D719Y",
+      "scope": "The target registers the complete conjecture from arXiv v1 under its original authors. The fixed Trureturing result is separate later credit for the counterexample at order nineteen.",
+      "source_statement": "Lin, Wang and Cai state Conjecture 5.4 on page 16 of arXiv:2302.10491v1. It applies to every tree with at least eight vertices and states a lower bound, an upper bound and two equality characterizations."
+    },
+    "dependencies": "The frozen target uses Mathlib LapMatrix and Star. Its definitions express the quantities in the paper locally. The later disproof is cited separately at the fixed Trureturing declaration.",
+    "domains": "The vertex type is Fin n, graph edges form a simple undirected relation, and the Laplacian entries and ratio are real. Order, eigenvalue indices and broom parameters are natural numbers.",
+    "nonvacuity": "For every admissible order the star and the specified broom are connected trees of that order. Their second smallest Laplacian eigenvalues, and that of the quantified tree, are positive.",
+    "preparer": "site-publication-5c235e751ac97f267a5b106fc306e6d9378bd0c8",
+    "reviewer": "site-review-ijMd-M3NY9-2Qdm5WlJMnafHcCFxw5ubSI9tg1D719Y",
+    "source_sha256": "991a60fc8989cb8562a0ea5b06777b497809e7a8f5e678000cd4e26b7acfd002",
+    "target_digest": "fcc8a989242993bfe67ffece192f03837b52780e55bed81ff6dd495afb78d5af"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhen Lin",
+      "Jiajia Wang",
+      "Min Cai"
+    ],
+    "locator": "Conjecture 5.4, p. 16 of arXiv:2302.10491v1.",
+    "path": "README.md",
+    "prior_credit": "Z. You and B. Liu proposed the star lower bound in an earlier conjecture, quoted as Conjecture 1.1 in the source. Zhen Lin, Jiajia Wang and Min Cai posed Conjecture 5.4 in 2023 with a parity-dependent broom upper bound. Trureturing refuted Conjecture 5.4 by exhibiting a tree on nineteen vertices whose spectral ratio exceeds that upper bound.",
+    "revision": "5c235e751ac97f267a5b106fc306e6d9378bd0c8",
+    "sha256": "991a60fc8989cb8562a0ea5b06777b497809e7a8f5e678000cd4e26b7acfd002"
+  },
+  "source_digest": "991a60fc8989cb8562a0ea5b06777b497809e7a8f5e678000cd4e26b7acfd002",
+  "sources": {
+    "README.md": {
+      "sha256": "991a60fc8989cb8562a0ea5b06777b497809e7a8f5e678000cd4e26b7acfd002"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.LapMatrix\nimport Mathlib.Combinatorics.SimpleGraph.Star\n\ndef wishpool_target_prop : Prop :=\n  let lapEig {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (i : Fin n) : ℝ :=\n    Matrix.IsHermitian.eigenvalues₀ (G.isHermitian_lapMatrix ℝ)\n      (Fin.cast (Fintype.card_fin n).symm i)\n  let spectralRatio {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] : ℝ :=\n    if h : 2 ≤ n then lapEig G ⟨0, by omega⟩ / lapEig G ⟨n - 2, by omega⟩ else 0\n  let broom (n t : ℕ) : SimpleGraph (Fin n) :=\n    SimpleGraph.fromRel fun i j : Fin n =>\n      (i.val = 0 ∧ 1 ≤ j.val ∧ j.val ≤ t + 1) ∨ (t + 1 ≤ i.val ∧ i.val + 1 = j.val)\n  let broomAdjDecidable (n t : ℕ) : DecidableRel (broom n t).Adj := by\n    change DecidableRel (SimpleGraph.fromRel (fun i j : Fin n =>\n      (i.val = 0 ∧ 1 ≤ j.val ∧ j.val ≤ t + 1) ∨ (t + 1 ≤ i.val ∧ i.val + 1 = j.val))).Adj\n    infer_instance\n  let conjParam (n : ℕ) : ℕ := if n % 2 = 1 then (n - 3) / 2 else (n - 4) / 2\n  ∀ (n : ℕ) (hn : 8 ≤ n) (T : SimpleGraph (Fin n)) [DecidableRel T.Adj], T.IsTree →\n    let center : Fin n := ⟨0, by omega⟩\n    let upperBroom := broom n (conjParam n)\n    let treeRatio := spectralRatio T\n    let starRatio := spectralRatio (SimpleGraph.starGraph center)\n    let broomRatio := @spectralRatio n upperBroom (broomAdjDecidable n (conjParam n))\n    starRatio ≤ treeRatio ∧\n      treeRatio ≤ broomRatio ∧\n      (treeRatio = starRatio ↔ Nonempty (T ≃g SimpleGraph.starGraph center)) ∧\n      (treeRatio = broomRatio ↔ Nonempty (T ≃g upperBroom))\n",
+    "state": "preparing",
+    "target_digest": "fcc8a989242993bfe67ffece192f03837b52780e55bed81ff6dd495afb78d5af"
+  },
+  "target_id": "proposition"
+}
