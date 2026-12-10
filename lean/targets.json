@@ -24,6 +24,30 @@
           "value": "这条猜想给出固定顶点数的树中拉普拉斯谱比的候选最小值和最大值，并在同构意义下刻画达到各候选极值的树。"
         }
       },
+      "review": {
+        "boundary_cases": "The first even and odd orders are eight and nine, with parameters two and three respectively. All admitted broom paths have endpoints, and all ratios in the target use the branch for graphs of order at least two.",
+        "correspondence": {
+          "conclusion": "The star ratio is at most the tree ratio, which in turn is at most the ratio of the broom selected by the parity of n. Two biconditionals identify the corresponding equality cases up to graph isomorphism.",
+          "correspondence": "Fin n labels all finite trees of order n. The eigenvalue positions 0 and n − 2 are the source positions 1 and n − 1. The two branches of conjParam and both graph-isomorphism biconditionals match page 16.",
+          "definitions": "Pages 1–2 specify the graph conventions, the degree-minus-adjacency Laplacian and the ratio of its largest and second smallest eigenvalues. Page 13 and Figure 2 specify the star and path joined by one edge.",
+          "hypotheses": "The target quantifies over every natural order n at least eight and every simple graph on Fin n, then assumes the graph is a tree. Adjacency decidability supplies matrix and graph operations on this finite domain.",
+          "reviewer": "site-review-ijMd-M3NY9-2Qdm5WlJMnafHcCFxw5ubSI9tg1D719Y",
+          "scope": "The target registers the complete conjecture from arXiv v1 under its original authors. The fixed Trureturing result is separate later credit for the counterexample at order nineteen.",
+          "source_statement": "Lin, Wang and Cai state Conjecture 5.4 on page 16 of arXiv:2302.10491v1. It applies to every tree with at least eight vertices and states a lower bound, an upper bound and two equality characterizations."
+        },
+        "dependencies": "The frozen target uses Mathlib LapMatrix and Star. Its definitions express the quantities in the paper locally. The later disproof is cited separately at the fixed Trureturing declaration.",
+        "domains": "The vertex type is Fin n, graph edges form a simple undirected relation, and the Laplacian entries and ratio are real. Order, eigenvalue indices and broom parameters are natural numbers.",
+        "evidence": {
+          "audit_sha256": "9f05f461f178f13bc94881d2cf6c071a9b352ef0f7f7b2c9fab2ff84a1590a0d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "32741791d3e98e93d1f1e83dcc756cf7db88b250e2def639a2919b6c5209ea7d"
+        },
+        "nonvacuity": "For every admissible order the star and the specified broom are connected trees of that order. Their second smallest Laplacian eigenvalues, and that of the quantified tree, are positive.",
+        "preparer": "site-publication-5c235e751ac97f267a5b106fc306e6d9378bd0c8",
+        "reviewer": "site-review-ijMd-M3NY9-2Qdm5WlJMnafHcCFxw5ubSI9tg1D719Y",
+        "source_sha256": "991a60fc8989cb8562a0ea5b06777b497809e7a8f5e678000cd4e26b7acfd002",
+        "target_digest": "fcc8a989242993bfe67ffece192f03837b52780e55bed81ff6dd495afb78d5af"
+      },
       "source": {
         "authors": [
           "Zhen Lin",
@@ -36,7 +60,7 @@
         "revision": "5c235e751ac97f267a5b106fc306e6d9378bd0c8",
         "sha256": "991a60fc8989cb8562a0ea5b06777b497809e7a8f5e678000cd4e26b7acfd002"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fcc8a989242993bfe67ffece192f03837b52780e55bed81ff6dd495afb78d5af"
     }
   }
