@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-204600-3120-StarAndBroomBoundTreeLaplacianSpectralRatios",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every tree $T$ with $n\\ge 8$ vertices, let\n$$\nb(n)=\\begin{cases}\n(n-3)/2 & \\text{if }n\\text{ is odd},\\\\\n(n-4)/2 & \\text{if }n\\text{ is even}.\n\\end{cases}\n$$\nConjecture 5.4 asserts that\n$$\nR_L(K_{1,n-1})\\le R_L(T)\\le R_L(B_n^{b(n)}).\n$$\nEquality in the left inequality holds if and only if $T$ is isomorphic to the star $K_{1,n-1}$. Equality in the right inequality holds if and only if $T$ is isomorphic to the broom $B_n^{b(n)}$.",
+          "title": "Lin, Wang and Cai’s Conjecture 5.4 on Laplacian Spectral Ratios of Trees",
+          "value": "For trees of a fixed order, this conjecture identifies proposed minimum and maximum values of the Laplacian spectral ratio and specifies which trees attain each value up to isomorphism."
+        },
+        "zh": {
+          "statement": "对任意一棵有 $n\\ge 8$ 个顶点的树 $T$，设\n$$\nb(n)=\\begin{cases}\n(n-3)/2 & n\\text{ 为奇数},\\\\\n(n-4)/2 & n\\text{ 为偶数}.\n\\end{cases}\n$$\n猜想 5.4 断言\n$$\nR_L(K_{1,n-1})\\le R_L(T)\\le R_L(B_n^{b(n)}).\n$$\n左侧不等式取等当且仅当 $T$ 与星图 $K_{1,n-1}$ 同构。右侧不等式取等当且仅当 $T$ 与扫帚树 $B_n^{b(n)}$ 同构。",
+          "title": "Lin、Wang 与 Cai 关于树的拉普拉斯谱比的猜想 5.4",
+          "value": "这条猜想给出固定顶点数的树中拉普拉斯谱比的候选最小值和最大值，并在同构意义下刻画达到各候选极值的树。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhen Lin",
+          "Jiajia Wang",
+          "Min Cai"
+        ],
+        "locator": "Conjecture 5.4, p. 16 of arXiv:2302.10491v1.",
+        "path": "README.md",
+        "prior_credit": "Z. You and B. Liu proposed the star lower bound in an earlier conjecture, quoted as Conjecture 1.1 in the source. Zhen Lin, Jiajia Wang and Min Cai posed Conjecture 5.4 in 2023 with a parity-dependent broom upper bound. Trureturing refuted Conjecture 5.4 by exhibiting a tree on nineteen vertices whose spectral ratio exceeds that upper bound.",
+        "revision": "5c235e751ac97f267a5b106fc306e6d9378bd0c8",
+        "sha256": "991a60fc8989cb8562a0ea5b06777b497809e7a8f5e678000cd4e26b7acfd002"
+      },
+      "state": "preparing",
+      "target_digest": "fcc8a989242993bfe67ffece192f03837b52780e55bed81ff6dd495afb78d5af"
+    }
+  }
 }
