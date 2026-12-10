@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The quantifier includes order eight, and the source threshold places orders below eight outside this conjecture.",
+      "clause": "tree-domain",
+      "conclusion": "The full conjunction of spectral bounds and equality characterizations is required under these two mathematical hypotheses.",
+      "definitions": "SimpleGraph represents an undirected loopless graph with adjacency a proposition, and IsTree supplies connectedness and acyclicity.",
+      "dependencies": "Finite labeling preserves adjacency and the Laplacian spectrum, and the isomorphism conclusions are invariant under relabeling.",
+      "hypotheses": "The bound 8 ≤ n and the tree assumption are precisely the hypotheses of Conjecture 5.4. Adjacency decidability is available on the finite domain.",
+      "nonvacuity": "A star exists as a simple tree on Fin n for every admitted order and provides an instance of the quantified domain.",
+      "quantifiers": "The outer binders run over every natural order n and every graph on Fin n, representing every finite tree of order n after labeling.",
+      "scope_and_credit": "The domain comes from Lin, Wang and Cai, arXiv v1 page 16, with the graph conventions supplied in the introduction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At any admitted order the index 0 is largest and n − 2 is second smallest, with the last index n − 1 corresponding to the smallest.",
+      "clause": "laplacian-eigenvalues",
+      "conclusion": "The cast changes only the index type size representation. Index i denotes the source eigenvalue numbered i plus one.",
+      "definitions": "The graph Laplacian is the diagonal degree matrix minus adjacency. The Hermitian eigenvalues₀ order the real spectrum nonincreasingly.",
+      "dependencies": "The construction uses SimpleGraph.isHermitian_lapMatrix, Matrix.IsHermitian.eigenvalues₀ and the cardinality equality for Fin n.",
+      "hypotheses": "The introduction assumes simple undirected graphs, so the real Laplacian is symmetric. Connectedness is available from the tree hypothesis.",
+      "nonvacuity": "The Hermitian Laplacian on the admitted finite vertex set supplies n eigenvalues with multiplicity, including both indexed positions.",
+      "quantifiers": "For each graph of finite order and each index in Fin n, lapEig names one real Laplacian eigenvalue counted with multiplicity.",
+      "scope_and_credit": "The paper defines the matrix and the two named eigenvalues on page 2. The frozen text makes the eigenvalue indexing convention explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each relevant order satisfies 2 ≤ n, so the total extension of spectralRatio to smaller orders is outside the stated domain.",
+      "clause": "spectral-ratio",
+      "conclusion": "The real-valued quotient is the Laplacian spectral radius divided by algebraic connectivity as defined on page 2.",
+      "definitions": "The numerator is μ₁ and the denominator is μₙ₋₁, represented by zero-based Lean indices 0 and n − 2 respectively.",
+      "dependencies": "The quotient depends on the ordered Laplacian eigenvalues and on the proofs that 0 and n − 2 are indices of Fin n.",
+      "hypotheses": "The source ratio is for connected graphs. Every use in the proposition is on a connected tree with at least eight vertices.",
+      "nonvacuity": "Connectedness gives exactly one zero Laplacian eigenvalue and a positive second smallest eigenvalue at each admitted order.",
+      "quantifiers": "The ratio is evaluated on the quantified tree, the star on the same vertices and the broom selected at that order.",
+      "scope_and_credit": "Page 2 supplies the ratio definition for the conjecture. Formal indices shift by one between the paper and Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At even order eight and odd order nine the path has five vertices. For larger admissible orders it continues to have endpoints.",
+      "clause": "broom-construction",
+      "conclusion": "The relation puts an edge from 0 to t + 1 in addition to the t star edges and the consecutive edges of the path.",
+      "definitions": "Vertex 0 is the center, vertices 1 through t are star leaves, and vertices t + 1 through n − 1 form the consecutive path.",
+      "dependencies": "SimpleGraph.fromRel makes the displayed relation symmetric and loopless. Decidable adjacency supplies the instance for its Laplacian.",
+      "hypotheses": "At the two conjectured parameter values the star and path have disjoint vertex sets and the path has an endpoint at t + 1.",
+      "nonvacuity": "Joining the disjoint star and path by a single edge gives a connected acyclic graph on exactly n vertices at each used parameter.",
+      "quantifiers": "The construction takes n and t as natural numbers and is used in the proposition with t selected by the parity of each admitted n.",
+      "scope_and_credit": "Page 13 and Figure 2 give the same edge construction and labels. The paper calls t the number of leaves of the star used in the construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 8 the parameter is two, at n = 9 it is three, and at n = 19 it is eight.",
+      "clause": "broom-parameter",
+      "conclusion": "conjParam returns (n − 3)/2 at odd n and (n − 4)/2 at even n, as in the displayed upper bound on page 16.",
+      "definitions": "For a natural n, remainder one modulo two is the odd branch. The other branch applies at even orders.",
+      "dependencies": "The computation uses natural remainder, subtraction and division, while the broom definition uses its value to choose the star and path.",
+      "hypotheses": "For n ≥ 8 the subtractions are ordinary nonnegative differences and the designated numerator is even in each branch.",
+      "nonvacuity": "The selected parameter is at least two and at most n − 2. Its broom is defined on the full vertex set at each admitted order.",
+      "quantifiers": "The parameter is determined by each admissible order n and uses exactly one of its two parity branches.",
+      "scope_and_credit": "The parity-dependent choice belongs to Lin, Wang and Cai’s Conjecture 5.4 and is retained even though its upper bound is later refuted.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality includes order eight and permits equality for the star, as the source writes a weak inequality.",
+      "clause": "star-lower-bound",
+      "conclusion": "The first conjunct puts the star ratio on the smaller side of ≤ and the arbitrary tree ratio on the larger side.",
+      "definitions": "SimpleGraph.starGraph at vertex zero has precisely n − 1 leaves. starRatio and treeRatio use the same quotient definition.",
+      "dependencies": "The comparison uses Mathlib’s star graph and the ordered real Laplacian eigenvalues for both graphs.",
+      "hypotheses": "The order is at least eight and T is a tree, so the compared ratios have positive denominators.",
+      "nonvacuity": "Choosing T to be that star supplies a tree of the required order and realizes equality in this bound.",
+      "quantifiers": "The inequality is required for every admitted tree at its own order, with a star of that same order for comparison.",
+      "scope_and_credit": "This clause is part of Conjecture 5.4. Lin, Wang and Cai credit the earlier star-bound conjecture to You and Liu on page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison includes the first even and odd orders and gives broom 19 8 as the comparator at order nineteen.",
+      "clause": "broom-upper-bound",
+      "conclusion": "The second conjunct requires the ratio of T to be at most the parity-selected broom ratio, in the same direction as the paper.",
+      "definitions": "treeRatio is the ratio of T and broomRatio is the ratio of broom n (conjParam n), with the Figure 2 graph construction.",
+      "dependencies": "The bound uses the defined broom, its decidable adjacency, the parity parameter and the quotient of ordered Laplacian eigenvalues.",
+      "hypotheses": "The source assumes n ≥ 8 and that T is a tree. It places no extra restriction on T such as being a broom.",
+      "nonvacuity": "The chosen broom is itself a tree on Fin n, and it realizes equality with its own ratio at every admissible order.",
+      "quantifiers": "For each order and each tree of that order the upper comparison uses one specified broom, determined by parity.",
+      "scope_and_credit": "The conjectured upper comparator is due to Lin, Wang and Cai. The later Trureturing refutation violates this clause at order nineteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower equality case includes the star at order eight and does not impose a choice of center on the input labeling.",
+      "clause": "star-equality",
+      "conclusion": "The equivalence requires both that equal ratios force a star isomorphism and that a star isomorphism gives equal ratios.",
+      "definitions": "Nonempty of the graph isomorphism type means there is an adjacency-preserving bijection from T to the star on Fin n.",
+      "dependencies": "The characterization uses the same star and ratio as the first conjunct, as well as Mathlib simple-graph isomorphism.",
+      "hypotheses": "The antecedent of the full proposition is that T is a tree of order at least eight, as for the bound itself.",
+      "nonvacuity": "Taking T to be the specified star gives reflexive graph isomorphism and equality of its ratio with itself.",
+      "quantifiers": "At every admissible order, the characterization applies to every tree in the same domain as the lower inequality.",
+      "scope_and_credit": "Page 16 states the left equality characterization. Graph isomorphism expresses its equality of graph shapes under arbitrary labeling.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For order eight the equality comparator is broom 8 2, and for the first odd order it is broom 9 3.",
+      "clause": "broom-equality",
+      "conclusion": "The last biconditional says equality with the upper ratio holds exactly for trees isomorphic to that parity-selected broom.",
+      "definitions": "Nonempty of the graph isomorphism type means that T is isomorphic to the specific graph named upperBroom in the target.",
+      "dependencies": "The equality and graph isomorphism use the same upperBroom and spectralRatio values as the second conjunct.",
+      "hypotheses": "The same tree and order assumptions apply. The integer-valued broom parameter selects the odd or even case of the source equality.",
+      "nonvacuity": "The comparator is an available tree for each admissible order and realizes both propositions in the equality equivalence.",
+      "quantifiers": "For every admitted tree the right equality comparison uses the broom for that same order and its unique parity branch.",
+      "scope_and_credit": "Page 16 gives the right equality case for the two parity branches. It is included in the frozen conjecture and in the scope of its negation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "32741791d3e98e93d1f1e83dcc756cf7db88b250e2def639a2919b6c5209ea7d",
+  "repository": "lean4human/L4H-20261210-204600-3120-StarAndBroomBoundTreeLaplacianSpectralRatios",
+  "reviewer_operation": "site-review-ijMd-M3NY9-2Qdm5WlJMnafHcCFxw5ubSI9tg1D719Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The statement on page 16 of arXiv:2302.10491v1 gives the universal tree domain, a star lower bound, a parity-dependent broom upper bound and both equality characterizations. The nine frozen manuscript anchors cover those clauses and the definitions on pages 1–2 and 13, including the eigenvalue positions and the Figure 2 joining edge. The proof target retains the whole conjunction on the original domain. The earlier path-bound conjecture is a separate statement cited on page 3, and the fixed Trureturing declaration records the later disproof of this whole conjunction.",
+  "source_digest": "991a60fc8989cb8562a0ea5b06777b497809e7a8f5e678000cd4e26b7acfd002",
+  "target_id": "proposition"
+}
