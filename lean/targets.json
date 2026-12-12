@@ -33,11 +33,11 @@
         "locator": "Conjecture 5.4, p. 16 of arXiv:2302.10491v1.",
         "path": "README.md",
         "prior_credit": "Z. You and B. Liu proposed the star lower bound in an earlier conjecture, quoted as Conjecture 1.1 in the source. Zhen Lin, Jiajia Wang and Min Cai posed Conjecture 5.4 in 2023 with a parity-dependent broom upper bound. Trureturing refuted Conjecture 5.4 by exhibiting a tree on nineteen vertices whose spectral ratio exceeds that upper bound.",
-        "revision": "5c235e751ac97f267a5b106fc306e6d9378bd0c8",
-        "sha256": "991a60fc8989cb8562a0ea5b06777b497809e7a8f5e678000cd4e26b7acfd002"
+        "revision": "20877c4eeb530dda3f85b5e54df07708870e39dd",
+        "sha256": "79105421b4faf82d047fe374948d5ae60716c4142fc9d9059c5586a88f91349b"
       },
       "state": "preparing",
-      "target_digest": "fcc8a989242993bfe67ffece192f03837b52780e55bed81ff6dd495afb78d5af"
+      "target_digest": "e2129097e6c994f48fcc4b791a82b7966cae2d1a7ca36079eb4e84d803281499"
     }
   }
 }
