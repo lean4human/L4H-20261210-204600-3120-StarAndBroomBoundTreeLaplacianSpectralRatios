@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order eight is included. Smaller orders fall outside the quantifier, including those where the ratio would lack its denominator index.",
+      "clause": "tree-domain",
+      "conclusion": "The same universally bound tree enters both weak inequalities and both equality characterizations.",
+      "definitions": "SimpleGraph on Fin n models a finite simple undirected graph with exactly n labeled vertices.",
+      "dependencies": "The finite indexing of vertices and the simple-graph tree predicate supply the domain described in the preprint.",
+      "hypotheses": "The implication assumes the graph is a tree. Adjacency decidability is available for every graph on the finite vertex set.",
+      "nonvacuity": "Relabeling any n-vertex tree by Fin n gives an admissible graph, and stars provide instances at every permitted order.",
+      "quantifiers": "Every natural order from eight onward and every tree at that order are universally quantified.",
+      "scope_and_credit": "Lin, Wang and Cai introduce the full order-eight-and-above conjecture on page sixteen of their first arXiv version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated eigenvalues occupy separate positions. The final position of a connected graph is the zero eigenvalue.",
+      "clause": "laplacian-eigenvalues",
+      "conclusion": "Fin.cast preserves the index value. Lean index zero corresponds to the first eigenvalue in the manuscript's one-based list.",
+      "definitions": "The Hermitian real graph Laplacian has degree matrix minus adjacency matrix. The eigenvalue list is nonincreasing with multiplicity.",
+      "dependencies": "Mathlib supplies the graph Laplacian and ordered Hermitian eigenvalues. The replacement imports the spectrum module explicitly.",
+      "hypotheses": "The graph is simple and undirected. Finite indexing and decidable adjacency determine the matrix entries. Connectivity is used in the ratio interpretation.",
+      "nonvacuity": "The order-eight comparisons involve real Hermitian Laplacians with an entry for each of their eight eigenvalues.",
+      "quantifiers": "At each graph order, the eigenvalue operation accepts every index in the finite list and uses the same graph throughout.",
+      "scope_and_credit": "The Laplacian and the two extremal indices follow the definitions on page two of the Lin, Wang and Cai preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The ratio is meaningful already at order two. Lean gives a total extension at smaller orders, which the conjecture's domain excludes.",
+      "clause": "spectral-ratio",
+      "conclusion": "The real quotient represents the spectral radius divided by algebraic connectivity, as in the definition on page two.",
+      "definitions": "The numerator is the eigenvalue at zero-based index zero. The denominator at zero-based index two below the order is the second smallest eigenvalue.",
+      "dependencies": "The quotient uses the eigenvalue fragment, whose order and indexing preserve the numerator and denominator of the source definition.",
+      "hypotheses": "An evaluated ratio has order at least eight and a connected tree input, so the second smallest eigenvalue is positive.",
+      "nonvacuity": "The tree and the two comparator graphs provide connected inputs, so each evaluated ratio has a nonzero denominator.",
+      "quantifiers": "The local operation has a graph argument at each order and is applied to the arbitrary tree and both comparator trees.",
+      "scope_and_credit": "The ratio is the invariant used by the preprint and by the fixed Trureturing refutation of the broom upper bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order eight the parameter is two, so the star has two leaves and its center is joined to a path on five vertices.",
+      "clause": "broom-construction",
+      "conclusion": "The relation adds the center-to-path edge and the consecutive path edges. Its undirected symmetrization gives the graph in Figure Two.",
+      "definitions": "Vertex zero is the star center. Vertices one through t are its leaves, and vertices t plus one through n minus one form the path.",
+      "dependencies": "SimpleGraph.fromRel implements the undirected edges from the given relation. The explicit decidability term supplies an adjacency instance for the ratio.",
+      "hypotheses": "The conjecture only uses parameters for which the disjoint star and path construction fits within the prescribed vertex count.",
+      "nonvacuity": "The star has t plus one vertices and the path has n minus t minus one. Joining them by a single edge gives a connected acyclic graph on n vertices.",
+      "quantifiers": "For every allowed order the upper comparator is the broom built at the parity-selected number of star leaves.",
+      "scope_and_credit": "The vertex labeling and component sizes reproduce the broom definition and Figure Two on page thirteen of the preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first even order is eight with parameter two, and the first odd order is nine with parameter three.",
+      "clause": "broom-parameter",
+      "conclusion": "The locally defined parity parameter selects the upper-bound and upper equality broom with the same number of star leaves.",
+      "definitions": "Odd orders use the order reduced by three and divided by two. Even orders use the order reduced by four and divided by two.",
+      "dependencies": "Remainder one tests oddness for natural numbers. Natural division gives the exact half in each selected branch.",
+      "hypotheses": "The bound on the order keeps both differences nonnegative. The chosen difference is even in each branch.",
+      "nonvacuity": "At each admissible order, the parameter is at least two and leaves enough vertices for the attached path.",
+      "quantifiers": "The parameter is specified for every order at least eight, with exactly one branch selected by the parity of that order.",
+      "scope_and_credit": "The two cases reproduce the order-dependent upper bound in Lin, Wang and Cai's Conjecture Five Point Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An admissible tree equal to the reference star gives equal ratios, so the weak direction includes its boundary case.",
+      "clause": "star-lower-bound",
+      "conclusion": "The first conjunct puts the ratio of the reference star on the left of a weak inequality and the arbitrary tree on the right.",
+      "definitions": "The reference star has center zero and all remaining vertices as leaves. Both sides use the same Laplacian spectral ratio.",
+      "dependencies": "The comparison uses the graph star construction and the real spectral quotient already checked against the source definitions.",
+      "hypotheses": "The bound is conditional on the tree predicate and the order being at least eight, as in the common quantified domain.",
+      "nonvacuity": "The reference star itself lies in the quantified tree class at every permitted order and realizes the candidate lower value.",
+      "quantifiers": "The lower comparison is required for every tree of each permitted order and uses the star of that same order.",
+      "scope_and_credit": "You and Liu earlier proposed the star lower bound. Lin, Wang and Cai retain it in their combined conjecture, which the fixed disproof settles via the upper inequality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At odd order nineteen the proposed broom has eight star leaves, so the stored comparison with the seven-leaf broom addresses this precise clause.",
+      "clause": "broom-upper-bound",
+      "conclusion": "The second conjunct puts the arbitrary tree's ratio on the left and the proposed broom ratio on the right of the weak inequality.",
+      "definitions": "The right comparator is the graph from the broom construction with the parameter obtained from the two-branch definition.",
+      "dependencies": "The parity parameter, exact broom edges and quotient order are needed to identify both sides of the fixed upstream comparison.",
+      "hypotheses": "The same order and tree hypotheses as the lower inequality apply. Both sides use the connected-tree spectral ratio.",
+      "nonvacuity": "Both brooms in the stored order-nineteen comparison are trees on the prescribed number of vertices. The strict comparison contradicts the stated bound.",
+      "quantifiers": "The upper comparison is required for every tree of each permitted order, using the parity-selected broom at that order.",
+      "scope_and_credit": "Lin, Wang and Cai proposed this broom bound. Trureturing's fixed declaration establishes the strict violation at order nineteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Relabeling a star preserves its attainment. An identity isomorphism witnesses the isomorphism condition for the reference graph itself.",
+      "clause": "star-equality",
+      "conclusion": "The third conjunct uses an equivalence, taking equality of the real spectral ratios to and from existence of the star isomorphism.",
+      "definitions": "The asserted object on the right is existence of a graph isomorphism to the star with one center and all other vertices as leaves.",
+      "dependencies": "Nonempty expresses existence of an isomorphism. It gives the graph-type meaning of the equality of trees in the preprint.",
+      "hypotheses": "The ratio equality and graph isomorphism concern the same tree and the same reference star as the lower inequality.",
+      "nonvacuity": "The reference star has the correct order and is a tree, so this equality criterion has a concrete instance within the domain.",
+      "quantifiers": "Each tree of the common quantified domain is subject to both directions of the lower equality characterization.",
+      "scope_and_credit": "The equality condition accompanying the star bound appears in both the earlier You and Liu conjecture and the full Lin, Wang and Cai conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At even order eight the comparator has two star leaves. At odd order nine it has three, keeping the equality criterion tied to the correct branch.",
+      "clause": "broom-equality",
+      "conclusion": "The last conjunct states that equality of ratios is equivalent to existence of the indicated broom isomorphism.",
+      "definitions": "The isomorphism must be to the very broom selected by the order and parity used in the upper inequality.",
+      "dependencies": "The broom graph and parity parameter determine the comparator. Nonempty packages the required graph isomorphism witness.",
+      "hypotheses": "The common tree and order hypotheses hold, and the same broom and real ratio appear in the second and fourth conjuncts.",
+      "nonvacuity": "The chosen broom is itself in the tree class and gives both equality of ratios and an identity graph isomorphism.",
+      "quantifiers": "Each tree of the common quantified domain is subject to both directions of the upper equality characterization.",
+      "scope_and_credit": "The right equality description follows the parity-organized statement in Lin, Wang and Cai's preprint. The fixed refutation uses the upper inequality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "116f2f5dd1a68244e5b71a129d747e21dba829c2d8a2fab0583ae147937744b7",
+  "repository": "lean4human/L4H-20261210-204600-3120-StarAndBroomBoundTreeLaplacianSpectralRatios",
+  "reviewer_operation": "site-review-qCzHxco52nGfidIdnsorEp5m6NjM93kan__acFw7jyc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first arXiv version ends Section Five with Conjecture Five Point Four. The frozen manuscript and target account for its full tree domain, the Laplacian and ratio definitions, the broom construction and parity choices, both inequalities, and both equality equivalences. The original failed CI head and the corrected frozen file differ in the target only by the import that supplies the ordered eigenvalue definition. The fixed Trureturing result refutes the same complete conjunction by its upper-bound clause.",
+  "source_digest": "79105421b4faf82d047fe374948d5ae60716c4142fc9d9059c5586a88f91349b",
+  "target_id": "proposition"
+}

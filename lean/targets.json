@@ -24,6 +24,30 @@
           "value": "这条猜想给出固定顶点数的树中拉普拉斯谱比的候选最小值和最大值，并在同构意义下刻画达到各候选极值的树。"
         }
       },
+      "review": {
+        "boundary_cases": "At order eight the even branch selects two star leaves, and at order nine the odd branch selects three. The indices for largest and second smallest eigenvalues are valid at all allowed orders.",
+        "correspondence": {
+          "conclusion": "The star bounds the ratio below and the parity-selected broom bounds it above. Each equality holds exactly for the corresponding graph isomorphism type.",
+          "correspondence": "The real eigenvalue list preserves multiplicities and uses zero-based indices. The labeled broom reproduces Figure Two, and each ordered comparison or equivalence has its own conjunct.",
+          "definitions": "Page two defines the ordinary graph Laplacian and its spectral ratio. Page thirteen and Figure Two define the broom by joining a disjoint path endpoint to the star center.",
+          "hypotheses": "The target takes a natural order at least eight and a finite simple graph satisfying the tree predicate. Finite adjacency is decidable, and the numbering of vertices is arbitrary.",
+          "reviewer": "site-review-qCzHxco52nGfidIdnsorEp5m6NjM93kan__acFw7jyc",
+          "scope": "The target is the full original conjecture at all permitted orders. The earlier star and path conjecture has a different upper comparator and order threshold. The later order-nineteen result refutes the full conjunction.",
+          "source_statement": "Page sixteen of the first arXiv version states Conjecture Five Point Four for every tree on at least eight vertices. It specifies two weak bounds and two equality characterizations."
+        },
+        "dependencies": "The target uses the Mathlib graph Laplacian, ordered Hermitian eigenvalues, finite vertex indices, star graphs and graph isomorphism. The inserted spectrum import supplies the existing eigenvalue reference. The proposition is self-contained in the target.",
+        "domains": "The paper uses finite simple undirected graphs, and the comparisons are among trees on the same number of vertices. Lean uses natural orders, finite vertex labels and real ratios.",
+        "evidence": {
+          "audit_sha256": "1d2b04cc245481683455baa2321c4210a7f402a9c4673c13b9a1c668b747d577",
+          "owner_pull_request": 2,
+          "proposal_sha256": "116f2f5dd1a68244e5b71a129d747e21dba829c2d8a2fab0583ae147937744b7"
+        },
+        "nonvacuity": "At each permitted order a reference star and a parity-selected broom exist as trees. Their connectedness makes the algebraic connectivity positive, and the quantified class also contains the exhibited order-nineteen tree.",
+        "preparer": "site-publication-20877c4eeb530dda3f85b5e54df07708870e39dd",
+        "reviewer": "site-review-qCzHxco52nGfidIdnsorEp5m6NjM93kan__acFw7jyc",
+        "source_sha256": "79105421b4faf82d047fe374948d5ae60716c4142fc9d9059c5586a88f91349b",
+        "target_digest": "e2129097e6c994f48fcc4b791a82b7966cae2d1a7ca36079eb4e84d803281499"
+      },
       "source": {
         "authors": [
           "Zhen Lin",
@@ -36,7 +60,7 @@
         "revision": "20877c4eeb530dda3f85b5e54df07708870e39dd",
         "sha256": "79105421b4faf82d047fe374948d5ae60716c4142fc9d9059c5586a88f91349b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e2129097e6c994f48fcc4b791a82b7966cae2d1a7ca36079eb4e84d803281499"
     }
   }
